@@ -1,0 +1,7 @@
+name: firecrawl
+type: mcp
+description: Web scraping and structured extraction tool for diligence research
+command: npx
+args:
+  - -y
+  - @firecrawl/mcp-server

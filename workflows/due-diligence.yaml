@@ -1,0 +1,37 @@
+name: startup-due-diligence
+description: Full investment due diligence pipeline
+triggers:
+  - manual
+steps:
+  research:
+    agent: agents/research
+    inputs:
+      url: ${{ trigger.startup_url }}
+
+  market:
+    agent: agents/market
+    depends_on: [research]
+    inputs:
+      company_info: ${{ steps.research.outputs.summary }}
+
+  risk:
+    agent: agents/risk
+    depends_on: [research]
+    inputs:
+      company_info: ${{ steps.research.outputs.summary }}
+
+  finance:
+    agent: agents/finance
+    depends_on: [research]
+    inputs:
+      company_info: ${{ steps.research.outputs.summary }}
+      market_data: ${{ steps.market.outputs.tam_sam_som }}
+
+  report:
+    agent: agents/report
+    depends_on: [market, risk, finance]
+    inputs:
+      research: ${{ steps.research.outputs }}
+      market: ${{ steps.market.outputs }}
+      risk: ${{ steps.risk.outputs }}
+      finance: ${{ steps.finance.outputs }}

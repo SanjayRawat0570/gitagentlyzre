@@ -1,0 +1,9 @@
+spec_version: "0.1.0"
+name: research
+version: 1.0.0
+description: Source collection and fact extraction agent
+model:
+  preferred: claude-sonnet-4-6
+outputs:
+  - summary
+  - citations

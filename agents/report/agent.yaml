@@ -1,0 +1,9 @@
+spec_version: "0.1.0"
+name: report
+version: 1.0.0
+description: Investment memo synthesis agent
+model:
+  preferred: claude-sonnet-4-6
+outputs:
+  - memo
+  - recommendation

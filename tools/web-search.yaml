@@ -1,0 +1,8 @@
+name: web-search
+type: mcp
+description: Lightweight web search tool for public source discovery
+endpoint: https://api.example.com/web-search
+capabilities:
+  - search
+  - snippet
+  - source-link

@@ -1,0 +1,18 @@
+spec_version: "0.1.0"
+name: startup-due-diligence-orchestrator
+version: 1.0.0
+description: Autonomous startup investment analysis system
+model:
+  preferred: claude-sonnet-4-6
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: researcher
+        permissions: [read, summarize]
+      - id: analyst
+        permissions: [analyze, score]
+      - id: reporter
+        permissions: [synthesize, publish]
+    conflicts:
+      - [researcher, reporter]
+    enforcement: advisory
