@@ -40,16 +40,26 @@ That makes the system look and behave like a real software project, not a one-of
 ## Setup
 
 ```bash
-npm i -g @open-gitagent/gapman
-gapman validate
+# Backend
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicron api.main:app --port 8000 --host 0.0.0.0
+
+# Frontend
+cd ..\frontend
+npm install
 ```
+
+Note: `@open-gitagent/gapman` is not currently available from the public npm registry, so the app itself does not depend on it to run locally.
 
 ## Demo checklist
 
-- Run `gapman validate`, `gapman info`, and `gapman audit` in the terminal.
-- Show a git diff on a changed `SOUL.md` file.
+- Show the repo structure and the git history of the agent files.
+- Start the FastAPI backend and the Next.js frontend.
 - Display the live pipeline graph and the final memo.
-- Export the final agent prompt with `gapman export --format system-prompt`.
+- Show a git diff on a changed `SOUL.md` file.
 
 ## Backend
 
